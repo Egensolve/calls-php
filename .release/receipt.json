@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "package": "calls-php",
+  "ecosystem": "composer",
+  "name": "egensolve/calls",
+  "version": "0.2.0",
+  "repository": "Egensolve/calls-php",
+  "environment": "release-calls-php",
+  "tag": "v0.2.0",
+  "archiveSha256": "218f90d8f3d31f2d7485df7d4c68922a7c9bce237c1e54e1d20cf1c086766762",
+  "composerRequirements": {
+    "egensolve/cloud-sdk-http": "0.2.1"
+  },
+  "files": {
+    "CHANGELOG.md": "e5ecb837f7fb0b3bcd40b39e74bcc110ab7bf3a8f81d1d2db54cfb10116df1db",
+    "LICENSE": "05304776f273e541513539f87c16195afe58d15ed3cf038b56e7bc9fbe297eb5",
+    "README.md": "810021c2af4afcccf9914bd6bc2af4648452584a62a86070368a44e351599d22",
+    "composer.json": "e3061a61d4b9c9ed74210e7971b404e023ff255c2b009dc0c451a79f5f87c6d2",
+    "src/Calls/CallAdmissionTarget.php": "afa99df3112751e459423439f7337f350060dfab05a0d2aaeedc7c2eb2fe3703",
+    "src/Calls/CallsClient.php": "04a8a60fec496cd99d0bff6d1d0eb59f1db783a4638a31cc27bd68ca868f59e7"
+  },
+  "promoterSha256": "69f5a42996066b45a07894b25fa80ab1b975bdeb60807e8d513641f77ca4a59a",
+  "smokeSha256": "7a3a02d15d3c4e574c1c44fa85a331ae9532d3dd0ae555f56d3f2172221522f8",
+  "workflowSha256": "fb7640f33807c026befb25cc089389a124c0ea96cf8bfde1e2b94f68d14f264a"
+}

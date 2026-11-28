@@ -1,0 +1,16 @@
+{
+  "name": "egensolve/calls",
+  "version": "0.2.0",
+  "description": "Trusted-backend PHP client for Egensolve Calls",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.4",
+    "egensolve/cloud-sdk-http": "^0.2.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "Egensolve\\Realtime\\Contracts\\Calls\\": "src/Calls/"
+    }
+  }
+}

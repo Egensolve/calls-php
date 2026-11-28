@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+require __DIR__.'/vendor/autoload.php';
+
+use Egensolve\Realtime\Contracts\Calls\CallAdmissionTarget;
+use Egensolve\Realtime\Contracts\Calls\CallsClient;
+use Egensolve\Realtime\Contracts\Http\Transport;
+use Egensolve\Realtime\Contracts\Http\TransportResponse;
+
+$admission = '01K3K7QH0F8W2Y7X4M6N9P1R3T';
+$transport = new class ($admission) implements Transport {
+    public function __construct(private string $admission) {}
+
+    public function send(string $method, string $url, array $headers, ?string $body, int $timeoutSeconds, int $maxResponseBytes): TransportResponse
+    {
+        if ($method !== 'POST'
+            || parse_url($url, PHP_URL_PATH) !== '/api/v1/calls/sessions/test-call/participants/test-participant/publication-policy'
+            || ($headers['Idempotency-Key'] ?? null) !== 'test-intent'
+            || json_decode((string) $body, true, flags: JSON_THROW_ON_ERROR) !== [
+                'version' => 1,
+                'admission_ref' => $this->admission,
+                'operation_ref' => 'test-operation',
+                'expected_revision' => 0,
+                'restricted_sources' => ['camera'],
+            ]) {
+            throw new RuntimeException('Unexpected Calls policy request.');
+        }
+
+        return new TransportResponse(202, ['x-idempotency-replayed' => 'true'], '{"version":1,"status":"pending","revision":1}');
+    }
+};
+$client = new CallsClient('https://calls.example', str_repeat('x', 32), $transport);
+$result = $client->setPublicationPolicy(
+    new CallAdmissionTarget('test-call', 'test-participant', $admission),
+    'test-operation',
+    0,
+    ['camera'],
+    'test-intent',
+);
+if ($result->status !== 202 || ! $result->idempotencyReplayed || $result->data['revision'] !== 1) {
+    throw new RuntimeException('Installed Calls client failed.');
+}
